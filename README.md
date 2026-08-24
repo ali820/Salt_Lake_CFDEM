@@ -1,4 +1,4 @@
-# Slat_Lake_CFDEM
+# Salt_Lake_CFDEM
 
 Analysis and post-processing code for a CFD–DEM study of particle-scale
 thermo-hydraulic bank-toe erosion in a warm-permafrost diversion channel.
