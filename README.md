@@ -30,6 +30,7 @@ scripts/
   coreg_sens.py         # corrected NK and synthetic-displacement implementation
   figures_v62/          # R3 figure build, scientific QA and source parsers
   compare_figure_packages_r2_r3.py  # numeric-equivalence audit
+  extract_crossing_diagnostics.py # per-particle first-crossing candidate diagnostics
 ```
 
 ## Notes
@@ -68,6 +69,21 @@ outputs in the original coregistration directory.
 The R3 figure scripts preserve `Nominal near-thaw` terminology, the 18-check
 scientific QA and the R2/R3 source-value equivalence audit. They are code-only:
 external `data/`, `figures/` and HPC snapshot inputs are required to rebuild figures.
+
+`extract_crossing_diagnostics.py` is a read-only HPC extractor for frozen and
+low-count cases. It records each particle's first-detection time bounds, initial
+position, source-window-edge distance and detected position. The reduced project
+JSON does not contain these frozen-particle events. Run it on the original dump
+archive before interpreting the frozen envelope:
+
+```bash
+python scripts/extract_crossing_diagnostics.py \
+  --cases-root /path/to/cfdem/cases \
+  --output /path/to/local/crossing_diagnostics
+```
+
+The output diagnoses candidates only; it does not automatically prove numerical
+artefact, physical entrainment or armouring.
 
 The `scaleDrag=10` diagnostic jointly scales the Di Felice drag,
 pressure-gradient and viscous-force models. It is not a drag-only sensitivity
