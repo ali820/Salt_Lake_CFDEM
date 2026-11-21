@@ -13,6 +13,9 @@ data/
 figures/
 logs/
 outputs/
+examples/minimal_crossing_demo/cases/
+examples/minimal_crossing_demo/.demo-output/
+examples/minimal_crossing_demo/expected/
 *.restart
 *.liggghts_run
 *.zip

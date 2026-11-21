@@ -85,6 +85,17 @@ python scripts/extract_crossing_diagnostics.py \
 The output diagnoses candidates only; it does not automatically prove numerical
 artefact, physical entrainment or armouring.
 
+A five-particle, three-dump example runs the complete analysis CLI without HPC
+inputs:
+
+```bash
+python examples/minimal_crossing_demo/run_demo.py
+```
+
+It verifies first-event de-duplication, time bounds and source-window filtering.
+Generated cases and outputs are gitignored. This is a synthetic analysis test,
+not a CFD–DEM simulation or scientific validation.
+
 The `scaleDrag=10` diagnostic jointly scales the Di Felice drag,
 pressure-gradient and viscous-force models. It is not a drag-only sensitivity
 test and cannot isolate drag-closure uncertainty.

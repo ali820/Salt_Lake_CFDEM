@@ -1,0 +1,16 @@
+{
+  "schema": "channel-water-minimal-demo-qa/1",
+  "status": "PASS_SYNTHETIC_ANALYSIS_ONLY",
+  "input_dump_count": 3,
+  "particles_per_dump": 5,
+  "source_particles": 3,
+  "first_crossing_events": 3,
+  "ignored_outside_source_particle_id": 4,
+  "never_crossed_particle_id": 5,
+  "output_files": {
+    "crossing_diagnostics_events.csv": "71a42143e240274d62ef60d4baf963dabbde4027f5fed6cccc751f39a83d38f4",
+    "crossing_diagnostics_summary.csv": "ea7086bffeb4ac49618b1ed916fe94d9f849def396b526495e2eefb1bf4b02c7"
+  },
+  "output_directory": ".demo-output (generated and gitignored)",
+  "interpretation": "Synthetic parser/metric verification only; not a CFD\u2013DEM simulation, scientific validation or frozen-envelope diagnosis."
+}

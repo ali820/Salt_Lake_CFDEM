@@ -75,5 +75,15 @@ class CrossingDiagnosticTests(unittest.TestCase):
         self.assertTrue(all(event["first_detection_upper_s"] == 10 for event in events))
 
 
+class MinimalDemoTests(unittest.TestCase):
+    def test_demo_is_synthetic_and_executes_extractor(self):
+        root = Path(__file__).resolve().parents[1]
+        text = (root / "examples" / "minimal_crossing_demo" / "run_demo.py").read_text(encoding="utf-8")
+        self.assertIn("extract_crossing_diagnostics.py", text)
+        self.assertIn("PASS_SYNTHETIC_ANALYSIS_ONLY", text)
+        self.assertIn(".demo-output", text)
+        self.assertIn("not a CFD–DEM simulation", text)
+
+
 if __name__ == "__main__":
     unittest.main()
