@@ -6,3 +6,19 @@ Thumbs.db
 *.log
 *.out
 *.err
+
+# Code-only repository: keep production and restricted assets out of Git.
+cases/
+data/
+figures/
+logs/
+outputs/
+*.restart
+*.liggghts_run
+*.zip
+*.tif
+*.tiff
+*.doc
+*.docx
+*.xls
+*.xlsx

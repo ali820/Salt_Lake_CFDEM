@@ -34,6 +34,26 @@ scripts/
 - Job scripts target a Slurm cluster (`debug` / `normal` partitions) and
   assume OpenFOAM-6, LIGGGHTS-PUBLIC and CFDEMcoupling are already built.
 
+## Reproducibility and release gates
+
+This is a code-only snapshot, not a turnkey reproduction package. Case templates,
+restart files, monitoring data and laboratory documents are external inputs.
+The manuscript, data package and repository commit must be version-linked before
+public release.
+
+Run the standard-library regression suite:
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+The release gates reject shared restart hashes across different seeds, incomplete
+core matrices, partially available optional three-seed groups, failed Slurm
+submissions and failed analysis jobs. The legacy v5b Fig.11 script writes only to
+`Fig11_validation_legacy_polluted_v5b`; it cannot overwrite the formal
+`Fig11_validation` product. These tests do not replace numerical convergence,
+HPC execution or independent scientific validation.
+
 ## License
 
 MIT (see `LICENSE`). Third-party solvers referenced above are distributed

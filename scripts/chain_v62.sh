@@ -65,11 +65,17 @@ echo "补跑组+粗糙壁面对已建"
 python3 scripts/preflight_audit_v6.py > logs/preflight_v62.log 2>&1
 if grep -q "审计结果: 0 个问题" logs/preflight_v62.log; then
   echo "审计全绿, 提交..."
+  submitted=0
   for c in cases/bankSlope_v6_T*/; do
-    name=$(basename $c)
-    sbatch --export=CASE=$name scripts/run_bankSlope_v6.slurm > /dev/null 2>&1
+    name=$(basename "$c")
+    echo "提交 $name"
+    if ! sbatch --export=CASE="$name" scripts/run_bankSlope_v6.slurm; then
+      echo "FATAL: sbatch 提交失败: $name; 已中止，后续算例未提交" >&2
+      exit 1
+    fi
+    submitted=$((submitted + 1))
   done
-  echo "提交完成 $(date)"
+  echo "提交完成: ${submitted} 个算例 $(date)"
 else
   echo "FATAL: 审计未过, 未提交"; tail -8 logs/preflight_v62.log; exit 1
 fi

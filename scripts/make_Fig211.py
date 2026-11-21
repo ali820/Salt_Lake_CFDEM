@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Fig.2 DSM 断面对比 + Fig.11 验证 — 投稿级"""
+"""Fig.2 DSM 断面对比 + legacy/polluted v5b Fig.11 流程检查。"""
 import sys
+import warnings
 sys.path.insert(0, "/path/to/cfdem/scripts")
 from pubstyle import *
 import rasterio
@@ -61,7 +62,13 @@ fig.suptitle("Channel cross-sections at Section 3 (co-registered)", fontsize=9, 
 fig.tight_layout(rect=[0, 0, 1, 0.97])
 save(fig, "Fig2_DSM_sections")
 
-# ---------- Fig.11 验证: 年后退-侵蚀活跃时间曲线 vs 实测 ----------
+# ---------- Legacy Fig.11 流程验证: 污染 v5b 数据，不得作为正式验证图 ----------
+warnings.warn(
+    "This Fig.11 uses polluted v5b archive data and is for legacy workflow "
+    "checks only; the output is named Fig11_validation_legacy_polluted_v5b "
+    "to distinguish it from the formal Fig11_validation product.",
+    RuntimeWarning,
+)
 # 2026-08-19 修复: 原版本 f_thaw 双重计数 (曲线乘了 f_thaw 而闭合窗口反演未除),
 # 导致曲线与闭合窗口不相交。统一语义: x 轴 = 融化季内侵蚀活跃小时数 t_active (= f_thaw×f_flow×8760),
 # 年后退 R = rate × t_active × 3600 / H, 不再乘 f_thaw。
@@ -84,5 +91,5 @@ ax.set_ylabel("Annual retreat (m/a)")
 ax.legend(fontsize=6.5, loc="upper left")
 ax.set_xlim(0, 200); ax.set_ylim(0, 5)
 fig.tight_layout()
-save(fig, "Fig11_validation")
-print("Fig.2 / Fig.11 done")
+save(fig, "Fig11_validation_legacy_polluted_v5b")
+print("Fig.2 / legacy polluted Fig.11 done")

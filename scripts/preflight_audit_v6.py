@@ -3,8 +3,10 @@
 """v6 矩阵飞行前审计（结果出来前拦截缺陷）
 逐项核验全部 bankSlope_v6_T* 算例: rho/fvOptions头/Ubar/U场/循环补丁/γ/边界/restart/endTime/scaleDrag/日志控制器
 """
-import re, hashlib
+import re, hashlib, sys
 from pathlib import Path
+
+from release_gates import validate_restart_hashes
 
 ROOT = Path("/path/to/cfdem/cases")
 EXPECT_GAMMA = {"Tf": "2.6e7", "Tm": "1.38e7", "Tt": None}
@@ -92,18 +94,18 @@ for c in cases:
     else:
         print(f"  ✓ {name}")
 
-# 10. 种子 restart 一致性: 同种子所有算例必须同一 restart, 不同种子必须不同
+# 10. 种子 restart: 同种子一致、不同种子分离，生产审计必须有 3 个种子
 print()
 for seed, hs in rst_hash.items():
-    if len(hs) != 1:
-        fails.append((f"seed {seed}", [f"restart 不一致: {hs}"]))
-    else:
+    if len(hs) == 1:
         print(f"  ✓ {seed} restart 一致 ({list(hs)[0]})")
-if len(rst_hash) != 3:
-    warns.append(f"种子数≠3: {list(rst_hash)}")
+fails.extend(validate_restart_hashes(rst_hash))
 
 print(f"\n{'='*60}\n审计结果: {len(fails)} 个问题算例/项, {len(warns)} 个警告")
 for n, ps in fails:
     print(f"  ✗ {n}: {'; '.join(ps)}")
 for w in warns:
     print(f"  ⚠ {w}")
+
+# 供命令行与 chain_v62.sh 获得明确失败状态；日志仍保留完整审计明细。
+sys.exit(1 if fails else 0)

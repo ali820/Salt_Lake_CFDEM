@@ -7,9 +7,17 @@
 import numpy as np, re, sys
 from pathlib import Path
 
+from release_gates import (
+    CORE_GROUPS,
+    OPTIONAL_GROUPS,
+    SEEDS,
+    matrix_completeness_errors,
+)
+
 ROOT = Path("/path/to/cfdem/cases")
 OUT = Path("/path/to/cfdem/data/analysis_output")
 VP = 4/3*np.pi*0.0125**3
+
 
 def rd(f):
     txt = open(f).read().split("ITEM: TIMESTEP")
@@ -19,6 +27,7 @@ def rd(f):
     rows = blk.split("ITEM: ATOMS")[1].strip().split("\n")[1:]
     data = np.array([r.split() for r in rows if r.strip()], dtype=float)
     return step, {n: data[:, i] for i, n in enumerate(header)}
+
 
 def analyze(case):
     post = ROOT/case/"DEM"/"post"
@@ -47,33 +56,49 @@ def analyze(case):
         rate, t95 = 0.0, np.nan
     return dict(T=t[-1], cross=float(cend), rate=float(rate), vol=float(rate*VP), t95=float(t95))
 
-R = {}
-print(f"{'工况':<24}{'种子':>4}{'时长':>6}{'越线':>6}{'末段速率/s':>10}")
-for T in ("Tf", "Tm", "Tt"):
-    for U in ("U10", "U15", "U20", "U30", "U30L"):
-        for sd in ("s1", "s2", "s3"):
+
+def main():
+    R = {}
+    print(f"{'工况':<24}{'种子':>4}{'时长':>6}{'越线':>6}{'末段速率/s':>10}")
+    for T, U in CORE_GROUPS + OPTIONAL_GROUPS:
+        for sd in SEEDS:
             case = f"bankSlope_v6_{T}_{U}_{sd}"
             r = analyze(case)
             if r:
                 R[(T, U, sd)] = r
                 print(f"{case:<24}{sd:>4}{r['T']:>6.1f}{r['cross']:>6.0f}{r['rate']:>10.2f}")
-for T in ("Tt", "Tf"):
-    case = f"bankSlope_v6_{T}_U20_s1_sd10"
-    r = analyze(case)
-    if r:
-        R[(T, "U20", "sd10")] = r
-        print(f"{case:<24}{'sd10':>4}{r['T']:>6.1f}{r['cross']:>6.0f}{r['rate']:>10.2f}")
 
-OUT.mkdir(exist_ok=True)
-np.save(OUT/"v6_matrix.npy", R, allow_pickle=True)
-print("\n=== 汇总 (3 种子 均值±std) ===")
-print(f"{'热态':<4}{'U':>4} {'越线数':>16} {'末段速率/s':>16} {'m³/(s·m)':>16}")
-for T in ("Tf", "Tm", "Tt"):
-    for U in ("U10", "U15", "U20", "U30", "U30L"):
-        rs = [R[(T, U, sd)] for sd in ("s1", "s2", "s3") if (T, U, sd) in R]
-        if not rs:
+    # scaleDrag=10 is an intentional single-seed sensitivity product.  It is
+    # retained independently and never counted as one of the three seed runs.
+    for T in ("Tt", "Tf"):
+        case = f"bankSlope_v6_{T}_U20_s1_sd10"
+        r = analyze(case)
+        if r:
+            R[(T, "U20", "sd10")] = r
+            print(f"{case:<24}{'sd10':>4}{r['T']:>6.1f}{r['cross']:>6.0f}{r['rate']:>10.2f}")
+
+    errors = matrix_completeness_errors(R)
+    if errors:
+        print("\nFATAL: v6 矩阵不完整，禁止生成均值±std 汇总:", file=sys.stderr)
+        for error in errors:
+            print(f"  ✗ {error}", file=sys.stderr)
+        print(f"未更新 {OUT/'v6_matrix.npy'}", file=sys.stderr)
+        return 1
+
+    OUT.mkdir(exist_ok=True)
+    np.save(OUT/"v6_matrix.npy", R, allow_pickle=True)
+    print("\n=== 汇总 (3 种子 均值±std) ===")
+    print(f"{'热态':<4}{'U':>4} {'越线数':>16} {'末段速率/s':>16} {'m³/(s·m)':>16}")
+    for T, U in CORE_GROUPS + OPTIONAL_GROUPS:
+        rs = [R[(T, U, sd)] for sd in SEEDS if (T, U, sd) in R]
+        if not rs:  # A wholly absent optional sensitivity group is legal.
             continue
         cr = [r["cross"] for r in rs]; ra = [r["rate"] for r in rs]; vo = [r["vol"] for r in rs]
-        print(f"{T:<4}{U[1:].replace('L','L'):<5}{np.mean(cr):>8.1f}±{np.std(cr):<6.1f} {np.mean(ra):>10.2f}±{np.std(ra):<6.2f}"
+        print(f"{T:<4}{U[1:]:<5}{np.mean(cr):>8.1f}±{np.std(cr):<6.1f} {np.mean(ra):>10.2f}±{np.std(ra):<6.2f}"
               f" {np.mean(vo):>10.2e}±{np.std(vo):<6.1e}")
-print(f"\n已存 {OUT/'v6_matrix.npy'}")
+    print(f"\n已存 {OUT/'v6_matrix.npy'}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -12,6 +12,8 @@ import numpy as np
 from pathlib import Path
 
 UAV = Path("/path/to/cfdem/data/无人机")
+SEARCH_RADIUS_M = 5.0
+SEARCH_STEP_M = 0.5
 
 def load_dsm(f, decim=4):
     ds = rasterio.open(f)
@@ -49,8 +51,8 @@ def shift_cost(dx, dy):
     return np.median(np.abs(res - np.median(res)))  # 平面分量之外的残差
 
 best = (0, 0, 1e9)
-for dx in np.arange(-5, 5.01, 0.5):
-    for dy in np.arange(-5, 5.01, 0.5):
+for dx in np.arange(-SEARCH_RADIUS_M, SEARCH_RADIUS_M + 0.01, SEARCH_STEP_M):
+    for dy in np.arange(-SEARCH_RADIUS_M, SEARCH_RADIUS_M + 0.01, SEARCH_STEP_M):
         cost = shift_cost(dx, dy)
         if cost < best[2]:
             best = (dx, dy, cost)
@@ -59,7 +61,7 @@ if abs(dx0) >= 4.9 or abs(dy0) >= 4.9 or cost0 > 0.5:
     print(f"[水平配准] 度量不可用(最优在边界或残差过大 dx={dx0},dy={dy0},MAD={cost0:.2f}) → 不做水平校正, 记为不确定度来源")
     dx0 = dy0 = 0.0
 print(f"[水平配准] 最优平移 dx={dx0:+.2f} m, dy={dy0:+.2f} m, 稳定区残差 MAD={cost0:.3f} m")
-print(f"          (搜索±2m, 步长0.2m; 残差即水平错位引起的高程不一致量级)")
+print(f"          (搜索±{SEARCH_RADIUS_M:g}m, 步长{SEARCH_STEP_M:g}m; 残差即水平错位引起的高程不一致量级)")
 
 # 应用: x23/y23 坐标系平移 + 竖直平面校正(含平移修正)
 offs = np.array([patch_med(x23 + dx0, y23 + dy0, z23, *c) - patch_med(x22, y22, z22, *c) for c in corners])
