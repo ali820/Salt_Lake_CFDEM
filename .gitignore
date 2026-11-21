@@ -13,6 +13,7 @@ data/
 figures/
 logs/
 outputs/
+release_assets/
 examples/minimal_crossing_demo/cases/
 examples/minimal_crossing_demo/.demo-output/
 examples/minimal_crossing_demo/expected/

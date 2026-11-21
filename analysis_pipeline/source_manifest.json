@@ -1,0 +1,40 @@
+{
+  "schema": "channel-water-analysis-pipeline-source/1",
+  "status": "CODE_ONLY_REQUIRES_PROJECT_DATA",
+  "scripts": {
+    "scripts/build_ground_temperature_dataset.py": "0ad38fe7d6dfdb6aa2fd9f3b20b7130fb7c803397f9466f30d912bcf3b38abd6",
+    "scripts/build_coregistration_dataset.py": "26a84c7be399f9f5b5890fb0434be3d382f190b781642f402ffa507ef28b2690",
+    "scripts/build_laboratory_dataset.py": "9dcdc8176b47480bdea3101ade81eddf7fac17561f9d9bc7e571f35c84a6685b",
+    "scripts/build_uav_dataset.py": "92c54be2de2b23ff8bed5173b5516d40a3b7672791d260b24df7179da5df838d",
+    "scripts/build_normalization_dataset.py": "622ff70b7e23cb6033af84bc99d4873b6b15e30ffb0a4d26a548d7c90697f569",
+    "scripts/audit_statistical_estimands.py": "0e00087d875f103616da58b3f88e26788428adaebd934445df9e2429ad84270d",
+    "scripts/audit_figure_submission.py": "827742a782f128c8cff37c29178b45ab2c7368cb0a920ca69c8a9388bbcad788",
+    "scripts/audit_manuscript.py": "f9564b50bb0d860b9737522e5f94299427e661215c65b698f1c2b7bf7b5299d0",
+    "scripts/build_dataset.py": "23063f6af4454c7418cc8332116d78ea7fa61bd68c27eab754a4fb056ab32ea7",
+    "scripts/build_review_package.py": "d26f85f2328c08031ce2941dcbf1131f09c15b17b9f3419cda3b24e63ee46c4d",
+    "scripts/build_monitoring_review_package.py": "ce7e188a6495907e57dd7f552ea09cd9cd58bd15b4a6e3bae50a1a2f0fc7eb4b",
+    "scripts/build_laboratory_review_package.py": "73d2c9285e56acc4d594d21e0a97b09872cd696d6471ba26f9a8e33be80d4e74",
+    "scripts/build_uav_review_package.py": "49adae77f7fa9cfc74065bcc2900307a681f80e41eba7d6a4074e06909837437",
+    "scripts/build_datapackage.py": "32700d8a079f0cb993061b8bde2ab041fc030f6efea1f36fc15d3cb26f9eccbf",
+    "scripts/build_review_bundle.py": "f1da29e1d56168794f3e020885da5726bfa01249e73b638b0c6c6207aee43c73",
+    "scripts/validate_rebuild.py": "e587aed24e2aa4e27c5f379f3b49bf0ab571b3165bb07c94ec22c1e8c93af559",
+    "scripts/build_analysis_source_release.py": "3eca8b5125fa03c435a588e70a75cf3c1be074e02406900241e4565f6d0931e9",
+    "scripts/build_manuscript_docx.py": "3e2d0e9223480cc2a7612ea3eb8482952f034457cda083d5498a2a78e8cd0acc",
+    "scripts/build_supplementary_docx.py": "7ff28021c4188c2177d13ff399eb3e1bbc7f949efb6424a73906f056846cf8b4",
+    "scripts/build_cover_letter_docx.py": "411e7145f062837eb62dde10aa8bbfc1c41fec17e0da30f84f3496fbf6da1ab6",
+    "scripts/audit_bilingual_consistency.py": "702dc80a35348c6193d1a4eaa87d6956a52cbb4c9dab5bc95563554d685a8133",
+    "scripts/submission_readiness.py": "2a7c378f90e2376cf463113b506ba9097fcc286e3cbb62f7664a83f02ea132c4",
+    "scripts/figures_v62/make_publication_figures.py": "bc3628852128cac31b66d94f06aa2cd8e0466e16d5957ada08ad0a4ee701ba14"
+  },
+  "script_count": 23,
+  "python": "3.12.8",
+  "requirements": "requirements-analysis.txt",
+  "rebuild_evidence": {
+    "path": "dataset/rebuild_validation.json",
+    "steps": 15,
+    "outputs": 47
+  },
+  "standalone_cfdem_reproduction": false,
+  "data_included": false,
+  "sensitive_local_paths": false
+}

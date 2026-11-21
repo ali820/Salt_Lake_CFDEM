@@ -107,6 +107,15 @@ submissions and failed analysis jobs. The legacy v5b Fig.11 script writes only t
 `Fig11_validation` product. These tests do not replace numerical convergence,
 HPC execution or independent scientific validation.
 
+## Analysis pipeline source asset
+
+Private prereleases may carry `analysis_pipeline_source.zip`, a code-only bundle of
+the deterministic data/QA/Word builders used by the project. Exact dependency
+versions are listed in `requirements-analysis.txt`; source hashes and the linked
+rebuild-evidence hash are recorded in `analysis_pipeline/source_manifest.json`.
+The asset overlays a project workspace and requires external data, figures and
+the code repository. It is not a standalone CFD–DEM reproduction package.
+
 ## License
 
 MIT (see `LICENSE`). Third-party solvers referenced above are distributed
