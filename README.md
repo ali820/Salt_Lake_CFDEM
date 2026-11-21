@@ -13,8 +13,9 @@ data, laboratory documents and figure data are not part of this repository.
 - CFDEMcoupling-PUBLIC (unresolved CFD–DEM coupling)
 - Python 3 with NumPy / pandas / matplotlib / Rasterio for analysis and plotting
 - ParaView Python (`paraview`) for the VTK rendering scripts
-- Production dependency versions still need to be exported from the HPC environment;
-  the standard-library release-gate tests do not require these packages
+- Production solver dependency versions still need to be exported from the HPC environment.
+  Release-gate tests use the standard library; corrected-NK tests use the pinned
+  Python packages in `requirements-coreg.txt`
 
 ## Repository layout
 
@@ -26,6 +27,9 @@ scripts/
   run_*.slurm           # Slurm job scripts for production cases
   build_*.slurm         # Slurm job scripts for toolchain builds
   *.sh                  # pipeline drivers and matrix guards
+  coreg_sens.py         # corrected NK and synthetic-displacement implementation
+  figures_v62/          # R3 figure build, scientific QA and source parsers
+  compare_figure_packages_r2_r3.py  # numeric-equivalence audit
 ```
 
 ## Notes
@@ -47,11 +51,23 @@ public release.
 The same regression, Python AST and shell-syntax checks run in GitHub Actions for
 Python 3.11 and 3.12 on every push to `main` and every pull request.
 
-Run the standard-library regression suite:
+Run the release-gate and scientific regression suite:
 
 ```bash
+python -m pip install -r requirements-coreg.txt
 python -m unittest discover -s tests -v
 ```
+
+The NK tests recover both formula-generated displacements and an actual synthetic
+terrain translation, including the sign of dx/dy. The implementation uses gradient
+magnitude directly as tan(slope), downslope aspect and a non-negative amplitude.
+Project-specific rasters are loaded only for a full run, so unit tests need no
+monitoring data. The local project wrapper sets `CHANNEL_WATER_COREG_DIR` and keeps
+outputs in the original coregistration directory.
+
+The R3 figure scripts preserve `Nominal near-thaw` terminology, the 18-check
+scientific QA and the R2/R3 source-value equivalence audit. They are code-only:
+external `data/`, `figures/` and HPC snapshot inputs are required to rebuild figures.
 
 The `scaleDrag=10` diagnostic jointly scales the Di Felice drag,
 pressure-gradient and viscous-force models. It is not a drag-only sensitivity
