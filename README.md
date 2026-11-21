@@ -53,6 +53,10 @@ Run the standard-library regression suite:
 python -m unittest discover -s tests -v
 ```
 
+The `scaleDrag=10` diagnostic jointly scales the Di Felice drag,
+pressure-gradient and viscous-force models. It is not a drag-only sensitivity
+test and cannot isolate drag-closure uncertainty.
+
 The release gates reject shared restart hashes across different seeds, incomplete
 core matrices, partially available optional three-seed groups, failed Slurm
 submissions and failed analysis jobs. The legacy v5b Fig.11 script writes only to

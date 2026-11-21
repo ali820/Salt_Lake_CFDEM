@@ -44,7 +44,8 @@ def build(case, T, U, seed, scaleDrag=None):
         s = s.replace("pair_style      gran model hertz tangential history rolling_friction epsd2",
                       "pair_style      gran model hertz tangential history cohesion sjkr rolling_friction epsd2")
     p.write_text(s)
-    # scaleDrag 敏感性
+    # Multi-force sensitivity: scaleDrag is inserted into DiFeliceDrag,
+    # gradPForce and viscForce together; this is not a drag-only perturbation.
     if scaleDrag:
         p = c / "CFD" / "constant" / "couplingProperties"
         s = p.read_text()
@@ -61,7 +62,7 @@ for T in ("Tf", "Tm", "Tt"):
             case = f"bankSlope_v6_{T}_{U}_{sd}"
             build(case, T, U, sd)
             cases.append(case)
-# scaleDrag=10 敏感性: Tt/Tf @ U20, 单种子 s1
+# scaleDrag=10 combined-force sensitivity: Tt/Tf @ U20, single seed s1
 for T in ("Tt", "Tf"):
     case = f"bankSlope_v6_{T}_U20_s1_sd10"
     build(case, T, "U20", "s1", scaleDrag=10)

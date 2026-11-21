@@ -68,7 +68,8 @@ def main():
                 R[(T, U, sd)] = r
                 print(f"{case:<24}{sd:>4}{r['T']:>6.1f}{r['cross']:>6.0f}{r['rate']:>10.2f}")
 
-    # scaleDrag=10 is an intentional single-seed sensitivity product.  It is
+    # scaleDrag=10 jointly scales drag, pressure-gradient and viscous forces.
+    # It is an intentional single-seed combined-force sensitivity product. It is
     # retained independently and never counted as one of the three seed runs.
     for T in ("Tt", "Tf"):
         case = f"bankSlope_v6_{T}_U20_s1_sd10"

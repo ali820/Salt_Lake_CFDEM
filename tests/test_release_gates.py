@@ -71,6 +71,11 @@ class FigureOutputGateTests(unittest.TestCase):
         self.assertIn("polluted v5b", warning_text)
         self.assertIn("legacy", warning_text)
 
+    def test_scale_drag_diagnostic_is_explicitly_multi_force(self):
+        text = source("make_bankSlope_v6_matrix.py")
+        self.assertIn('for fm in ("DiFeliceDrag", "gradPForce", "viscForce"):', text)
+        self.assertIn("not a drag-only perturbation", text)
+
 
 class SubmissionGateTests(unittest.TestCase):
     def test_sbatch_failure_is_visible_and_stops_chain(self):
