@@ -11,7 +11,10 @@ data, laboratory documents and figure data are not part of this repository.
 - OpenFOAM-6 (fluid phase, `cfdemSolverPiso`)
 - LIGGGHTS-PUBLIC 3.8.0 (particle phase)
 - CFDEMcoupling-PUBLIC (unresolved CFD–DEM coupling)
-- Python 3 with NumPy / pandas / matplotlib for analysis and plotting
+- Python 3 with NumPy / pandas / matplotlib / Rasterio for analysis and plotting
+- ParaView Python (`paraview`) for the VTK rendering scripts
+- Production dependency versions still need to be exported from the HPC environment;
+  the standard-library release-gate tests do not require these packages
 
 ## Repository layout
 
@@ -40,6 +43,9 @@ This is a code-only snapshot, not a turnkey reproduction package. Case templates
 restart files, monitoring data and laboratory documents are external inputs.
 The manuscript, data package and repository commit must be version-linked before
 public release.
+
+The same regression, Python AST and shell-syntax checks run in GitHub Actions for
+Python 3.11 and 3.12 on every push to `main` and every pull request.
 
 Run the standard-library regression suite:
 

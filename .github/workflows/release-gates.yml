@@ -1,0 +1,37 @@
+name: release-gates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run standard-library regression tests
+        run: python -m unittest discover -s tests -v
+      - name: Parse all Python sources
+        run: |
+          python - <<'PY'
+          import ast
+          from pathlib import Path
+          files = list(Path(".").rglob("*.py"))
+          for path in files:
+              ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+          print(f"AST_OK {len(files)}")
+          PY
+      - name: Check shell entry-point syntax
+        run: bash -n scripts/chain_v62.sh scripts/watch_v6_final.sh
