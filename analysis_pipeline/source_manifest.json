@@ -22,7 +22,7 @@
     "scripts/build_manuscript_docx.py": "3e2d0e9223480cc2a7612ea3eb8482952f034457cda083d5498a2a78e8cd0acc",
     "scripts/build_supplementary_docx.py": "7ff28021c4188c2177d13ff399eb3e1bbc7f949efb6424a73906f056846cf8b4",
     "scripts/build_cover_letter_docx.py": "411e7145f062837eb62dde10aa8bbfc1c41fec17e0da30f84f3496fbf6da1ab6",
-    "scripts/audit_bilingual_consistency.py": "702dc80a35348c6193d1a4eaa87d6956a52cbb4c9dab5bc95563554d685a8133",
+    "scripts/audit_bilingual_consistency.py": "7a18186a18c132a216d5aa1bf251ea848fcac7920089ca6c29922275b5e853c1",
     "scripts/submission_readiness.py": "2a7c378f90e2376cf463113b506ba9097fcc286e3cbb62f7664a83f02ea132c4",
     "scripts/figures_v62/make_publication_figures.py": "bc3628852128cac31b66d94f06aa2cd8e0466e16d5957ada08ad0a4ee701ba14"
   },
