@@ -6,6 +6,7 @@ Thumbs.db
 *.log
 *.out
 *.err
+.pytest_cache/
 
 # Code-only repository: keep production and restricted assets out of Git.
 cases/
@@ -13,16 +14,24 @@ data/
 figures/
 logs/
 outputs/
+local_data/
+private_data/
 release_assets/
 examples/minimal_crossing_demo/cases/
 examples/minimal_crossing_demo/.demo-output/
 examples/minimal_crossing_demo/expected/
+examples/algorithms_demo_output/
 *.restart
 *.liggghts_run
 *.zip
 *.tif
 *.tiff
+
+# Data CSVs and third-party documents are intentionally NOT tracked in this public repository.
+# Ground-temperature CSVs and laboratory report CSVs are excluded pending data-owner permissions.
+*.csv
 *.doc
 *.docx
 *.xls
 *.xlsx
+*.pdf
